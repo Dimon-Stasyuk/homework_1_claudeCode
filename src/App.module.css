@@ -1,0 +1,32 @@
+.container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.header {
+  padding: 40px 0 32px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.heading {
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-h);
+}
+
+.subheading {
+  margin: 8px 0 0;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.main {
+  padding-top: 32px;
+  padding-bottom: 48px;
+}

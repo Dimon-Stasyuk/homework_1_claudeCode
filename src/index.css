@@ -1,0 +1,25 @@
+:root {
+  --text: #4b4654;
+  --text-h: #08060d;
+  --bg: #fff;
+  --page-bg: #f6f5f8;
+  --border: #e5e4e7;
+  --placeholder-bg: #dcdae0;
+  --accent: #8a2be2;
+  --accent-bg: rgba(138, 43, 226, 0.1);
+  --muted-bg: #efedf2;
+  --error: #c62828;
+  --error-bg: rgba(198, 40, 40, 0.08);
+  --shadow: rgba(0, 0, 0, 0.06) 0 4px 10px;
+  --shadow-hover: rgba(0, 0, 0, 0.14) 0 12px 24px;
+  --container-width: 1200px;
+
+  font: 16px/1.45 system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+}
