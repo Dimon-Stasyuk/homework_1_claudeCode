@@ -4,7 +4,7 @@
 
 ## API
 
-Дані беруться з [TVmaze API](https://www.tvmaze.com/api): ендпоінт `GET https://api.tvmaze.com/shows?page=0`. Сторінка показує перші 20 серіалів. Ключ API не потрібен.
+Дані беруться з [TVmaze API](https://www.tvmaze.com/api): ендпоінт `GET https://api.tvmaze.com/shows?page=0`. Сторінка показує перші 20 серіалів. Пошук за назвою — ендпоінт `GET https://api.tvmaze.com/search/shows?q=`. Ключ API не потрібен.
 
 ## Стек
 
