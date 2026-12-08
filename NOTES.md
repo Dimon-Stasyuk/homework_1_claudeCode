@@ -1,5 +1,7 @@
 # Notes
 
+Сайт: https://dimon-stasyuk.github.io/homework_1_claudeCode/
+
 ## Feature 1
 
 ### Prompt
