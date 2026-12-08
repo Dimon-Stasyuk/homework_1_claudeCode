@@ -16,6 +16,9 @@
   --shadow-hover: light-dark(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.6)) 0 12px 24px;
   --container-width: 1200px;
 
+  /* Keeps the page width when the show dialog hides the scrollbar. */
+  scrollbar-gutter: stable;
+
   font: 16px/1.45 system-ui, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
   background: var(--page-bg);

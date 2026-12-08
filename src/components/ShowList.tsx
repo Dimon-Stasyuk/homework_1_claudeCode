@@ -4,14 +4,15 @@ import styles from './ShowList.module.css'
 
 type Props = {
   shows: TvShow[]
+  onOpen: (show: TvShow, opener: HTMLElement) => void
 }
 
-export function ShowList({ shows }: Props) {
+export function ShowList({ shows, onOpen }: Props) {
   return (
     <ul className={styles.grid}>
       {shows.map((show) => (
         <li key={show.id}>
-          <ShowCard show={show} />
+          <ShowCard show={show} onOpen={onOpen} />
         </li>
       ))}
     </ul>

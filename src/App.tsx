@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import type { TvShow } from './api/tvmaze'
 import { ErrorMessage } from './components/ErrorMessage'
 import { Loader } from './components/Loader'
 import { NotFound } from './components/NotFound'
 import { SearchInput } from './components/SearchInput'
 import { ShowList } from './components/ShowList'
+import { ShowModal } from './components/ShowModal'
 import { ThemeToggle } from './components/ThemeToggle'
 import { useDebouncedValue } from './hooks/useDebouncedValue'
 import { useShowSearch } from './hooks/useShowSearch'
@@ -18,11 +20,25 @@ function App() {
   const debouncedQuery = useDebouncedValue(trimmedQuery, SEARCH_DELAY_MS)
   const catalog = useShows()
   const search = useShowSearch(debouncedQuery)
+  const [selectedShow, setSelectedShow] = useState<TvShow | null>(null)
+  const openerRef = useRef<HTMLElement | null>(null)
+
+  function handleOpen(show: TvShow, opener: HTMLElement) {
+    openerRef.current = opener
+    setSelectedShow(show)
+  }
+
+  function handleClose() {
+    setSelectedShow(null)
+    // After a mouse click some browsers do not focus the button, so the
+    // dialog cannot restore focus by itself.
+    openerRef.current?.focus()
+  }
 
   function renderCatalog() {
     if (catalog.status === 'loading') return <Loader />
     if (catalog.status === 'error') return <ErrorMessage />
-    return <ShowList shows={catalog.shows} />
+    return <ShowList shows={catalog.shows} onOpen={handleOpen} />
   }
 
   function renderSearch() {
@@ -41,7 +57,9 @@ function App() {
     if (search.status === 'success' && search.shows.length === 0) {
       return <NotFound query={debouncedQuery} />
     }
-    if (search.status === 'success') return <ShowList shows={search.shows} />
+    if (search.status === 'success') {
+      return <ShowList shows={search.shows} onOpen={handleOpen} />
+    }
     return null
   }
 
@@ -60,6 +78,13 @@ function App() {
         <SearchInput value={query} onChange={setQuery} />
         {trimmedQuery === '' ? renderCatalog() : renderSearch()}
       </main>
+      {selectedShow && (
+        <ShowModal
+          key={selectedShow.id}
+          show={selectedShow}
+          onClose={handleClose}
+        />
+      )}
     </>
   )
 }

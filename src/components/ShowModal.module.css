@@ -1,0 +1,309 @@
+/* The dialog itself has no padding, border or background: the layout fills it,
+   so a click whose target is the dialog can only be on the backdrop. */
+.dialog {
+  width: min(880px, calc(100vw - 32px));
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  overflow: visible;
+}
+
+.dialog[open] {
+  animation: dialog-in 200ms ease-out;
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  animation: backdrop-in 200ms ease-out;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+  }
+}
+
+/* The row is as tall as its content, up to the viewport. A longer summary
+   then scrolls inside .summary only. No border: the poster touches the edge,
+   and a 1px border showed as a light line around it. The shadow gives the edge. */
+.layout {
+  position: relative;
+  display: flex;
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: var(--shadow-hover);
+}
+
+.posterFrame {
+  flex: 0 0 40%;
+  background: var(--placeholder-bg);
+}
+
+.poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Used only on narrow screens. */
+.posterBackdrop {
+  display: none;
+}
+
+.posterPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 210 / 295;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.details {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 24px;
+  /* Fallback only: if the fixed part alone is taller than the window. */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* The fixed part (title, tags, facts) keeps its height. */
+.details > :not(.summary) {
+  flex-shrink: 0;
+}
+
+/* Same 16px gap between title and tags as the rest of .details. */
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  margin: 0;
+  /* Leaves room for the close button. */
+  padding-right: 40px;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.genre {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--muted-bg);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.facts {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr);
+  gap: 12px;
+}
+
+.label {
+  color: var(--text);
+  opacity: 0.8;
+}
+
+.value {
+  margin: 0;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+/* The scroll container. Its top border is the divider line and stays put
+   while the text scrolls under it. */
+.summary {
+  flex: 1 1 auto;
+  /* Keeps a few lines of text visible when the fixed part is tall. */
+  min-height: 6em;
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  line-height: 1.55;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.close:hover {
+  color: var(--accent);
+}
+
+.close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+.closeIcon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+/* Narrow screens: a full-width poster band on top, then the title, tags,
+   facts and the summary, which alone scrolls. .details steps aside
+   (display: contents), so its children join this flex column. A missing
+   facts list or summary is not rendered, so it leaves no row and no gap. */
+@media (max-width: 640px) {
+  .layout {
+    flex-direction: column;
+    gap: 16px;
+    /* The padding counts inside max-height, so the window fits the screen. */
+    box-sizing: border-box;
+    padding: 0 20px 20px;
+    /* Fallback only: if the fixed part alone is taller than the screen. */
+    overflow-y: auto;
+  }
+
+  .details {
+    display: contents;
+  }
+
+  /* The band runs edge to edge, over the side padding. */
+  .posterFrame {
+    position: relative;
+    flex: 0 0 auto;
+    height: 240px;
+    margin: 0 -20px;
+    overflow: hidden;
+  }
+
+  .posterBackdrop {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Scaled up so the blur does not fade out at the band's edges. */
+    transform: scale(1.2);
+    filter: blur(24px);
+  }
+
+  /* The whole poster, centred, with no crop. */
+  .poster {
+    position: relative;
+    object-fit: contain;
+  }
+
+  .posterPlaceholder {
+    aspect-ratio: auto;
+  }
+
+  .heading {
+    gap: 10px;
+  }
+
+  /* The cross sits on the poster band here: white with a dark shadow,
+     so it shows on light and dark posters and on the placeholder. */
+  .close {
+    color: #fff;
+    filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.9));
+  }
+
+  .close:hover {
+    color: #fff;
+    filter: drop-shadow(0 0 3px rgba(0, 0, 0, 1));
+  }
+
+  .title {
+    font-size: 1.2rem;
+  }
+
+  /* Title, tags and facts keep their height. */
+  .heading,
+  .facts {
+    flex-shrink: 0;
+  }
+
+  /* Only the summary shrinks under max-height and then scrolls. It never
+     grows, so a short summary leaves no empty space under it. */
+  .summary {
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog[open],
+  .dialog::backdrop {
+    animation: none;
+  }
+
+  .close {
+    transition: none;
+  }
+}

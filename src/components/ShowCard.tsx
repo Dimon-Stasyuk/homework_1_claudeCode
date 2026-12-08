@@ -4,9 +4,10 @@ import styles from './ShowCard.module.css'
 
 type Props = {
   show: TvShow
+  onOpen: (show: TvShow, opener: HTMLElement) => void
 }
 
-export function ShowCard({ show }: Props) {
+export function ShowCard({ show, onOpen }: Props) {
   const [imageFailed, setImageFailed] = useState(false)
   const posterUrl = show.image?.medium
   const year = show.premiered ? show.premiered.slice(0, 4) : null
@@ -31,7 +32,15 @@ export function ShowCard({ show }: Props) {
       </div>
       <div className={styles.body}>
         <h2 className={styles.title} title={show.name}>
-          {show.name}
+          {/* The button's ::after covers the whole card, so a click anywhere
+              on the card opens the details, and Tab/Enter work natively. */}
+          <button
+            type="button"
+            className={styles.open}
+            onClick={(event) => onOpen(show, event.currentTarget)}
+          >
+            <span className={styles.titleText}>{show.name}</span>
+          </button>
         </h2>
         <div className={styles.meta}>
           <span className={year ? styles.year : styles.missing}>

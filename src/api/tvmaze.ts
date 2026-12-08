@@ -5,12 +5,27 @@ export const SEARCH_URL = 'https://api.tvmaze.com/search/shows'
 
 const SHOWS_LIMIT = 20
 
+const SHOW_URL = 'https://api.tvmaze.com/shows'
+
+type Broadcaster = { country: { name: string } | null } | null
+
 export type TvShow = {
   id: number
   name: string
   premiered: string | null
+  ended: string | null
   rating: { average: number | null }
   image: { medium: string; original: string } | null
+  language: string | null
+  genres: string[]
+  summary: string | null
+  network: Broadcaster
+  webChannel: Broadcaster
+}
+
+export type CrewMember = {
+  type: string
+  person: { id: number; name: string }
 }
 
 export type ShowSearchResult = {
@@ -54,4 +69,11 @@ export async function searchShows(
     }
     return result.show
   })
+}
+
+export async function fetchCrew(
+  showId: number,
+  signal: AbortSignal,
+): Promise<CrewMember[]> {
+  return getArray<CrewMember>(`${SHOW_URL}/${showId}/crew`, signal)
 }
