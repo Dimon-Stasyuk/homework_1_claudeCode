@@ -1,17 +1,19 @@
+/* Each color is light-dark(<light>, <dark>). The active value follows the root
+   color-scheme, set in index.html: the system theme, or data-theme when chosen. */
 :root {
-  --text: #4b4654;
-  --text-h: #08060d;
-  --bg: #fff;
-  --page-bg: #f6f5f8;
-  --border: #e5e4e7;
-  --placeholder-bg: #dcdae0;
-  --accent: #8a2be2;
-  --accent-bg: rgba(138, 43, 226, 0.1);
-  --muted-bg: #efedf2;
-  --error: #c62828;
-  --error-bg: rgba(198, 40, 40, 0.08);
-  --shadow: rgba(0, 0, 0, 0.06) 0 4px 10px;
-  --shadow-hover: rgba(0, 0, 0, 0.14) 0 12px 24px;
+  --text: light-dark(#4b4654, #bdb8c7);
+  --text-h: light-dark(#08060d, #f3f1f7);
+  --bg: light-dark(#fff, #1c1a22);
+  --page-bg: light-dark(#f6f5f8, #121016);
+  --border: light-dark(#e5e4e7, #2f2c37);
+  --placeholder-bg: light-dark(#dcdae0, #2a2731);
+  --accent: light-dark(#8a2be2, #c084fc);
+  --accent-bg: light-dark(rgba(138, 43, 226, 0.1), rgba(192, 132, 252, 0.15));
+  --muted-bg: light-dark(#efedf2, #26232d);
+  --error: light-dark(#c62828, #ff8a80);
+  --error-bg: light-dark(rgba(198, 40, 40, 0.08), rgba(255, 138, 128, 0.1));
+  --shadow: light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.4)) 0 4px 10px;
+  --shadow-hover: light-dark(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.6)) 0 12px 24px;
   --container-width: 1200px;
 
   font: 16px/1.45 system-ui, 'Segoe UI', Roboto, sans-serif;

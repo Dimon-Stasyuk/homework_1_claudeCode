@@ -4,7 +4,35 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>Каталог серіалів</title>
+    <!-- Kept inline (not in src/index.css) so the canvas has the right scheme
+         before Vite injects the app CSS. The colors in index.css follow it via light-dark(). -->
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+    </style>
+    <!-- Applies the saved theme before the first paint. Key must match THEME_STORAGE_KEY in src/hooks/useTheme.ts. -->
+    <script>
+      // Block scope keeps savedTheme out of the global scope.
+      {
+        try {
+          const savedTheme = localStorage.getItem('theme')
+          if (savedTheme === 'light' || savedTheme === 'dark') {
+            document.documentElement.dataset.theme = savedTheme
+          }
+        } catch (e) {
+          // Storage unavailable: fall back to the system theme.
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

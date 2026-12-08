@@ -12,6 +12,14 @@
   background: var(--bg);
 }
 
+.headerInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
 .heading {
   margin: 0;
   font-size: 2.5rem;

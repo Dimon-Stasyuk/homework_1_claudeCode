@@ -4,6 +4,7 @@ import { Loader } from './components/Loader'
 import { NotFound } from './components/NotFound'
 import { SearchInput } from './components/SearchInput'
 import { ShowList } from './components/ShowList'
+import { ThemeToggle } from './components/ThemeToggle'
 import { useDebouncedValue } from './hooks/useDebouncedValue'
 import { useShowSearch } from './hooks/useShowSearch'
 import { useShows } from './hooks/useShows'
@@ -47,9 +48,12 @@ function App() {
   return (
     <>
       <header className={styles.header}>
-        <div className={styles.container}>
-          <h1 className={styles.heading}>Каталог серіалів</h1>
-          <p className={styles.subheading}>Популярні серіали з TVmaze</p>
+        <div className={`${styles.container} ${styles.headerInner}`}>
+          <div>
+            <h1 className={styles.heading}>Каталог серіалів</h1>
+            <p className={styles.subheading}>Популярні серіали з TVmaze</p>
+          </div>
+          <ThemeToggle />
         </div>
       </header>
       <main className={`${styles.container} ${styles.main}`}>
